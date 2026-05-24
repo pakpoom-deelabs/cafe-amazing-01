@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cafe Amazing — Premium Coffee Experience</title>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --black:#0A0A0A;
+  --dark:#141414;
+  --dark2:#1C1C1C;
+  --dark3:#242424;
+  --gold:#C8963E;
+  --gold-lt:#E0B060;
+  --cream:#F5F0E8;
+  --muted:#7A7060;
+  --border:rgba(200,150,62,0.18);
+}
+html{scroll-behavior:smooth}
+body{background:var(--black);color:var(--cream);font-family:system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.6;overflow-x:hidden}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:28px 64px;display:flex;justify-content:space-between;align-items:center;transition:all .4s}
+nav.stuck{background:rgba(10,10,10,.96);backdrop-filter:blur(20px);padding:16px 64px;border-bottom:1px solid var(--border)}
+.logo{font-family:Georgia,'Times New Roman',serif;font-size:1.4rem;letter-spacing:4px;text-transform:uppercase;color:var(--gold);text-decoration:none}
+.logo b{color:var(--cream);font-weight:400}
+.nav-links{list-style:none;display:flex;gap:40px}
+.nav-links a{color:var(--cream);text-decoration:none;font-size:.72rem;letter-spacing:2.5px;text-transform:uppercase;opacity:.7;transition:all .3s;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;background:var(--gold);transition:width .3s}
+.nav-links a:hover{opacity:1;color:var(--gold)}
+.nav-links a:hover::after{width:100%}
+.nav-burger{display:none;background:none;border:none;cursor:pointer;flex-direction:column;gap:5px;padding:4px;z-index:300}
+.nav-burger span{display:block;width:22px;height:1px;background:var(--cream);transition:all .3s}
+
+/* ── HERO ── */
+.hero{position:relative;height:100vh;min-height:680px;display:flex;align-items:center;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:url('https://picsum.photos/seed/darkambient-cafe-night/1920/1080') center/cover no-repeat;transform:scale(1.06);transition:transform 10s ease}
+.hero-bg.loaded{transform:scale(1)}
+.hero-ov{position:absolute;inset:0;background:linear-gradient(120deg,rgba(10,10,10,.94) 0%,rgba(10,10,10,.55) 60%,rgba(10,10,10,.3) 100%)}
+.hero-body{position:relative;z-index:1;padding:0 64px;max-width:820px}
+.eyebrow{display:flex;align-items:center;gap:14px;color:var(--gold);font-size:.7rem;letter-spacing:4px;text-transform:uppercase;margin-bottom:28px}
+.eyebrow::before{content:'';width:36px;height:1px;background:var(--gold)}
+.hero h1{font-family:Georgia,'Times New Roman',serif;font-size:clamp(3.2rem,7.5vw,6.5rem);line-height:1.02;font-weight:400;color:var(--cream);margin-bottom:22px}
+.hero h1 i{color:var(--gold)}
+.hero p{font-size:1.05rem;color:rgba(245,240,232,.65);max-width:460px;line-height:1.85;margin-bottom:44px}
+.cta-row{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.btn-gold{display:inline-block;padding:15px 38px;background:var(--gold);color:var(--black);font-size:.72rem;letter-spacing:3px;text-transform:uppercase;font-weight:700;text-decoration:none;transition:all .3s}
+.btn-gold:hover{background:var(--gold-lt);transform:translateY(-2px)}
+.btn-ghost{display:inline-block;padding:14px 38px;border:1px solid rgba(245,240,232,.35);color:var(--cream);font-size:.72rem;letter-spacing:3px;text-transform:uppercase;text-decoration:none;transition:all .3s}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+.scroll-hint{position:absolute;bottom:36px;left:64px;display:flex;align-items:center;gap:14px;color:rgba(245,240,232,.4);font-size:.68rem;letter-spacing:3px;text-transform:uppercase}
+.scroll-track{width:56px;height:1px;background:rgba(245,240,232,.2);overflow:hidden;position:relative}
+.scroll-track::after{content:'';position:absolute;left:-100%;top:0;width:100%;height:100%;background:var(--gold);animation:runline 2s ease-in-out infinite}
+@keyframes runline{to{left:100%}}
+
+/* ── STATS ── */
+.stats{background:var(--dark2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);display:grid;grid-template-columns:repeat(4,1fr)}
+.stat{padding:36px 0;text-align:center;border-right:1px solid var(--border)}
+.stat:last-child{border-right:none}
+.stat-num{font-family:Georgia,serif;font-size:2.6rem;color:var(--gold);display:block;line-height:1;margin-bottom:8px}
+.stat-lbl{font-size:.68rem;letter-spacing:2.5px;text-transform:uppercase;color:var(--muted)}
+
+/* ── SHARED ── */
+.sec{padding:96px 64px}
+.sec-ey{display:flex;align-items:center;gap:14px;color:var(--gold);font-size:.68rem;letter-spacing:4px;text-transform:uppercase;margin-bottom:18px}
+.sec-ey::before{content:'';width:28px;height:1px;background:var(--gold)}
+.sec-ey.center{justify-content:center}
+.sec-ey.center::before{display:none}
+h2.sec-title{font-family:Georgia,'Times New Roman',serif;font-size:clamp(1.9rem,3.8vw,3.3rem);font-weight:400;color:var(--cream);line-height:1.15;margin-bottom:20px}
+h2.sec-title i{color:var(--gold)}
+
+/* ── ABOUT ── */
+.about{background:var(--dark);display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.about-text p{color:rgba(245,240,232,.6);line-height:1.9;margin-bottom:18px;font-size:.95rem}
+.features{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);margin-top:40px}
+.feat{background:var(--dark);padding:22px;position:relative;overflow:hidden;transition:background .3s}
+.feat::after{content:'';position:absolute;top:0;left:0;width:0;height:2px;background:var(--gold);transition:width .4s}
+.feat:hover{background:var(--dark2)}
+.feat:hover::after{width:100%}
+.feat-ico{font-size:1.3rem;margin-bottom:8px}
+.feat-name{font-size:.68rem;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:5px}
+.feat-desc{font-size:.82rem;color:var(--muted)}
+.about-img-wrap{position:relative;padding:0 28px 28px 0}
+.about-img-wrap::after{content:'';position:absolute;top:28px;left:28px;right:0;bottom:0;border:1px solid var(--gold);z-index:0}
+.about-img-wrap img{position:relative;z-index:1;width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+
+/* ── MENU ── */
+.menu-sec{background:var(--black)}
+.menu-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:52px;flex-wrap:wrap;gap:20px}
+.menu-tabs{display:flex;border:1px solid var(--border)}
+.mtab{padding:10px 24px;background:none;border:none;border-right:1px solid var(--border);color:var(--muted);font-size:.68rem;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:all .3s}
+.mtab:last-child{border-right:none}
+.mtab.on,.mtab:hover{background:var(--gold);color:var(--black)}
+.menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border)}
+.mcard{background:var(--dark);padding:36px;transition:background .3s;cursor:default}
+.mcard:hover{background:var(--dark2)}
+.mcard img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;margin-bottom:22px;filter:brightness(.82) saturate(.85);transition:filter .4s}
+.mcard:hover img{filter:brightness(.95) saturate(1.05)}
+.mcard-tag{font-size:.62rem;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:7px}
+.mcard-name{font-family:Georgia,serif;font-size:1.2rem;color:var(--cream);margin-bottom:8px}
+.mcard-desc{font-size:.83rem;color:var(--muted);line-height:1.75;margin-bottom:18px}
+.mcard-foot{display:flex;justify-content:space-between;align-items:center;padding-top:16px;border-top:1px solid var(--border)}
+.mcard-price{font-family:Georgia,serif;font-size:1.35rem;color:var(--gold)}
+.mcard-badge{font-size:.6rem;letter-spacing:2px;text-transform:uppercase;padding:4px 10px;border:1px solid var(--gold);color:var(--gold)}
+
+/* ── ATMOSPHERE ── */
+.atm{background:var(--dark);padding:0}
+.atm-inner{display:grid;grid-template-columns:1fr 1fr}
+.atm-gallery{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.atm-img{width:100%;height:280px;object-fit:cover;display:block;filter:brightness(.65) saturate(.75);transition:filter .5s}
+.atm-img:hover{filter:brightness(.85) saturate(1)}
+.atm-img.tall{grid-row:span 2;height:100%}
+.atm-text{padding:80px 72px;display:flex;flex-direction:column;justify-content:center;background:var(--dark2)}
+.atm-quote{font-family:Georgia,serif;font-size:1.5rem;font-style:italic;color:var(--cream);line-height:1.65;margin-bottom:28px;padding-left:20px;border-left:3px solid var(--gold)}
+.atm-text p{font-size:.92rem;color:rgba(245,240,232,.55);line-height:1.9;margin-bottom:16px}
+
+/* ── WHY ── */
+.why{background:var(--dark2)}
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);margin-top:52px}
+.why-card{background:var(--dark);padding:44px 36px;position:relative}
+.why-num{font-family:Georgia,serif;font-size:4rem;color:rgba(200,150,62,.1);position:absolute;top:16px;right:24px;line-height:1}
+.why-ico{width:46px;height:46px;border:1px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:1.1rem;margin-bottom:22px}
+.why-title{font-family:Georgia,serif;font-size:1.2rem;color:var(--cream);margin-bottom:10px}
+.why-desc{font-size:.87rem;color:var(--muted);line-height:1.8}
+
+/* ── REVIEWS ── */
+.reviews{background:var(--black)}
+.rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:52px}
+.rev-card{background:var(--dark);border:1px solid var(--border);padding:36px;position:relative}
+.rev-card::before{content:'"';position:absolute;top:16px;right:24px;font-family:Georgia,serif;font-size:5.5rem;color:rgba(200,150,62,.08);line-height:1}
+.stars{color:var(--gold);font-size:.8rem;letter-spacing:3px;margin-bottom:16px}
+.rev-text{font-style:italic;color:rgba(245,240,232,.7);line-height:1.8;margin-bottom:22px;font-size:.9rem}
+.rev-author{display:flex;align-items:center;gap:12px}
+.rev-avatar{width:42px;height:42px;border-radius:50%;object-fit:cover;border:1px solid var(--gold)}
+.rev-name{font-size:.82rem;color:var(--gold);font-weight:600}
+.rev-role{font-size:.73rem;color:var(--muted)}
+
+/* ── LOCATION ── */
+.location{background:var(--dark)}
+.loc-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start;margin-top:52px}
+.loc-img{width:100%;aspect-ratio:4/3;object-fit:cover;filter:brightness(.7) saturate(.7)}
+.info-blk{margin-bottom:36px;padding-bottom:36px;border-bottom:1px solid var(--border)}
+.info-blk:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.info-lbl{font-size:.67rem;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+.info-val{color:var(--cream);line-height:1.85;font-size:.92rem}
+.hours{display:grid;grid-template-columns:auto 1fr;gap:6px 24px;margin-top:8px}
+.h-day{color:var(--muted);font-size:.87rem}
+.h-time{color:var(--cream);font-size:.87rem}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.pill{padding:5px 14px;border:1px solid var(--border);font-size:.68rem;letter-spacing:1.5px;color:var(--muted)}
+
+/* ── CTA ── */
+.cta{position:relative;padding:110px 64px;overflow:hidden;text-align:center}
+.cta-bg{position:absolute;inset:0;background:url('https://picsum.photos/seed/cozy-coffee-night-warm/1920/800') center/cover no-repeat}
+.cta-ov{position:absolute;inset:0;background:rgba(10,10,10,.87)}
+.cta-in{position:relative;z-index:1;max-width:660px;margin:0 auto}
+.cta-in p{color:rgba(245,240,232,.6);margin-bottom:44px;font-size:1rem;line-height:1.8}
+.cta-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+
+/* ── FOOTER ── */
+footer{background:var(--dark2);border-top:1px solid var(--border);padding:64px}
+.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:56px;margin-bottom:56px}
+.foot-brand .logo{display:block;margin-bottom:16px}
+.foot-brand p{font-size:.87rem;color:var(--muted);line-height:1.85;margin-bottom:20px}
+.socials{display:flex;gap:10px}
+.soc{width:34px;height:34px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--muted);text-decoration:none;font-size:.8rem;transition:all .3s}
+.soc:hover{border-color:var(--gold);color:var(--gold)}
+.foot-col h4{font-size:.65rem;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:18px}
+.foot-col ul{list-style:none}
+.foot-col li{margin-bottom:9px}
+.foot-col a{color:var(--muted);text-decoration:none;font-size:.87rem;transition:color .3s}
+.foot-col a:hover{color:var(--cream)}
+.foot-btm{padding-top:36px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
+.foot-btm p{font-size:.77rem;color:var(--muted)}
+.foot-btm span{font-size:.77rem;color:var(--gold)}
+
+/* ── REVEAL ── */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:translateY(0)}
+.rv.d1{transition-delay:.1s}
+.rv.d2{transition-delay:.2s}
+.rv.d3{transition-delay:.3s}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1100px){
+  nav,nav.stuck{padding:20px 40px}
+  .sec{padding:80px 40px}
+  .hero-body{padding:0 40px}
+  .scroll-hint{left:40px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .stat:nth-child(2){border-right:none}
+  .stat:nth-child(3){border-top:1px solid var(--border)}
+  .stat:nth-child(4){border-top:1px solid var(--border);border-right:none}
+  .about{grid-template-columns:1fr;gap:56px}
+  .about-img-wrap{order:-1}
+  .menu-grid{grid-template-columns:1fr 1fr}
+  .atm-inner{grid-template-columns:1fr}
+  .atm-gallery{grid-template-columns:repeat(3,1fr)}
+  .atm-img.tall{height:260px}
+  .atm-text{padding:60px 40px}
+  .why-grid{grid-template-columns:1fr 1fr}
+  .loc-grid{grid-template-columns:1fr;gap:40px}
+  .foot-grid{grid-template-columns:1fr 1fr;gap:36px}
+}
+@media(max-width:768px){
+  nav,nav.stuck{padding:18px 24px}
+  .sec{padding:60px 24px}
+  .hero-body{padding:0 24px}
+  .scroll-hint{left:24px}
+  .stats{grid-template-columns:1fr 1fr}
+  .stat{border-right:none;border-top:none;padding:24px}
+  .stat:nth-child(odd){border-right:1px solid var(--border)}
+  .stat:nth-child(3),.stat:nth-child(4){border-top:1px solid var(--border)}
+  .nav-links{display:none}
+  .nav-links.open{display:flex;flex-direction:column;position:fixed;inset:0;background:rgba(10,10,10,.97);justify-content:center;align-items:center;gap:28px;z-index:250}
+  .nav-links.open a{font-size:1.1rem}
+  .nav-burger{display:flex}
+  .nav-burger.x span:nth-child(1){transform:rotate(45deg) translate(4px,4px)}
+  .nav-burger.x span:nth-child(2){opacity:0}
+  .nav-burger.x span:nth-child(3){transform:rotate(-45deg) translate(4px,-4px)}
+  .features{grid-template-columns:1fr}
+  .menu-head{flex-direction:column;align-items:flex-start}
+  .menu-grid{grid-template-columns:1fr}
+  .atm-gallery{grid-template-columns:1fr 1fr}
+  .atm-img,.atm-img.tall{height:180px}
+  .why-grid{grid-template-columns:1fr}
+  .rev-grid{grid-template-columns:1fr}
+  .cta{padding:80px 24px}
+  .cta-btns{flex-direction:column;align-items:center}
+  .foot-grid{grid-template-columns:1fr;gap:28px}
+  .foot-btm{flex-direction:column;gap:10px;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="logo">Cafe <b>Amazing</b></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about">เกี่ยวกับ</a></li>
+    <li><a href="#menu">เมนู</a></li>
+    <li><a href="#atmosphere">บรรยากาศ</a></li>
+    <li><a href="#location">ที่ตั้ง</a></li>
+  </ul>
+  <button class="nav-burger" id="burger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-ov"></div>
+  <div class="hero-body">
+    <div class="eyebrow">Premium Coffee Experience</div>
+    <h1>สัมผัสรส<br><i>ที่ไม่ธรรมดา</i></h1>
+    <p>ทุกถ้วยถูกชงด้วยความใส่ใจ ทุกมุมออกแบบเพื่อให้คุณผ่อนคลาย — สถานที่ที่กาแฟพบกับชีวิต</p>
+    <div class="cta-row">
+      <a href="#menu" class="btn-gold">ดูเมนู</a>
+      <a href="#location" class="btn-ghost">หาเรา</a>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <div class="scroll-track"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat rv">
+    <span class="stat-num" data-target="50">0</span>
+    <span class="stat-lbl">เมนูพิเศษ</span>
+  </div>
+  <div class="stat rv d1">
+    <span class="stat-num" data-target="4">0</span>
+    <span class="stat-lbl">ปีแห่งประสบการณ์</span>
+  </div>
+  <div class="stat rv d2">
+    <span class="stat-num" data-target="500">0</span>
+    <span class="stat-lbl">ลูกค้าต่อวัน</span>
+  </div>
+  <div class="stat rv d3">
+    <span class="stat-num" data-target="98">0</span>
+    <span class="stat-lbl">ความพึงพอใจ %</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about sec" id="about">
+  <div class="rv">
+    <div class="sec-ey">Our Story</div>
+    <h2 class="sec-title">ที่ที่<i>กาแฟ</i><br>พบกับ<i>ชีวิต</i></h2>
+    <p>Cafe Amazing ถือกำเนิดจากความหลงใหลในกาแฟและความเชื่อว่าทุกคนสมควรมีพื้นที่พักใจที่สมบูรณ์แบบ เราคัดสรรเมล็ดกาแฟ Specialty Grade จากแหล่งผลิตชั้นยอด นำมาคั่วอย่างพิถีพิถัน</p>
+    <p>บาริสต้าของเราผ่านการฝึกฝนระดับนานาชาติ เพื่อให้ทุกถ้วยที่เสิร์ฟสมบูรณ์แบบทั้งรสชาติและกลิ่นหอม ในบรรยากาศที่คุณจะรู้สึกเหมือนบ้านหลังที่สอง</p>
+    <div class="features">
+      <div class="feat">
+        <div class="feat-ico">☕</div>
+        <div class="feat-name">Single Origin</div>
+        <div class="feat-desc">เมล็ดกาแฟคัดพิเศษจากไร่ชั้นนำ</div>
+      </div>
+      <div class="feat">
+        <div class="feat-ico">🎨</div>
+        <div class="feat-name">Specialty Bar</div>
+        <div class="feat-desc">บาริสต้ามืออาชีพทุกคัน</div>
+      </div>
+      <div class="feat">
+        <div class="feat-ico">🌿</div>
+        <div class="feat-name">Organic Milk</div>
+        <div class="feat-desc">นมออร์แกนิค & Plant-based</div>
+      </div>
+      <div class="feat">
+        <div class="feat-ico">🏡</div>
+        <div class="feat-name">Cozy Space</div>
+        <div class="feat-desc">บรรยากาศผ่อนคลาย ติดอินเตอร์เน็ต</div>
+      </div>
+    </div>
+  </div>
+  <div class="about-img-wrap rv d2">
+    <img src="https://picsum.photos/seed/barista-craft-coffee-dark/600/750" alt="Barista crafting coffee">
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu-sec sec" id="menu">
+  <div class="menu-head rv">
+    <div>
+      <div class="sec-ey">Our Menu</div>
+      <h2 class="sec-title">ความ<i>อร่อย</i><br>ในทุกถ้วย</h2>
+    </div>
+    <div class="menu-tabs">
+      <button class="mtab on" onclick="filterMenu('all',this)">ทั้งหมด</button>
+      <button class="mtab" onclick="filterMenu('hot',this)">Hot</button>
+      <button class="mtab" onclick="filterMenu('cold',this)">Cold</button>
+      <button class="mtab" onclick="filterMenu('food',this)">Food</button>
+    </div>
+  </div>
+  <div class="menu-grid" id="menuGrid">
+    <div class="mcard rv" data-cat="hot">
+      <img src="https://picsum.photos/seed/espresso-dark-cup/400/250" alt="Signature Espresso">
+      <div class="mcard-tag">● Hot · Signature</div>
+      <div class="mcard-name">Signature Espresso</div>
+      <div class="mcard-desc">เอสเพรสโซ่คั้นสดจากเมล็ดกาแฟ Single Origin รสชาติเข้มข้นหอมละมุน ไม่มีความขมที่ไม่พึงประสงค์</div>
+      <div class="mcard-foot"><span class="mcard-price">฿85</span><span class="mcard-badge">Best Seller</span></div>
+    </div>
+    <div class="mcard rv d1" data-cat="hot">
+      <img src="https://picsum.photos/seed/latte-art-foam/400/250" alt="Artisan Latte">
+      <div class="mcard-tag">● Hot · Classic</div>
+      <div class="mcard-name">Artisan Latte</div>
+      <div class="mcard-desc">ลาเต้นุ่มนวล ผสมนมออร์แกนิคสดคุณภาพสูง พร้อมลวดลาย Latte Art ฝีมือบาริสต้ามืออาชีพ</div>
+      <div class="mcard-foot"><span class="mcard-price">฿110</span><span class="mcard-badge">Popular</span></div>
+    </div>
+    <div class="mcard rv d2" data-cat="cold">
+      <img src="https://picsum.photos/seed/cold-brew-glass-dark/400/250" alt="Dark Cold Brew">
+      <div class="mcard-tag">● Cold · Premium</div>
+      <div class="mcard-name">Dark Cold Brew</div>
+      <div class="mcard-desc">โคลด์บรูชงแช่ 24 ชั่วโมง รสชาติเข้มข้นโดยไม่มีกรด เสิร์ฟกับน้ำแข็งก้อนใหญ่และส้ม</div>
+      <div class="mcard-foot"><span class="mcard-price">฿130</span><span class="mcard-badge">Premium</span></div>
+    </div>
+    <div class="mcard rv" data-cat="cold">
+      <img src="https://picsum.photos/seed/iced-caramel-drink/400/250" alt="Caramel Cloud">
+      <div class="mcard-tag">● Cold · Specialty</div>
+      <div class="mcard-name">Caramel Cloud</div>
+      <div class="mcard-desc">กาแฟเย็นผสมคาราเมลโฮมเมด ปิดด้วยวิปครีมนุ่มฟู รสหวานอมขมที่สมดุลสมบูรณ์</div>
+      <div class="mcard-foot"><span class="mcard-price">฿145</span></div>
+    </div>
+    <div class="mcard rv d1" data-cat="food">
+      <img src="https://picsum.photos/seed/butter-croissant-bakery/400/250" alt="Butter Croissant">
+      <div class="mcard-tag">● Food · Bakery</div>
+      <div class="mcard-name">Butter Croissant</div>
+      <div class="mcard-desc">ครัวซองค์เนยสดอบใหม่ทุกเช้า กรอบนอกนุ่มใน กลิ่นเนยหอมหวน คู่ที่ลงตัวกับกาแฟทุกชนิด</div>
+      <div class="mcard-foot"><span class="mcard-price">฿95</span><span class="mcard-badge">Fresh Daily</span></div>
+    </div>
+    <div class="mcard rv d2" data-cat="hot">
+      <img src="https://picsum.photos/seed/matcha-green-latte/400/250" alt="Matcha Ceremony">
+      <div class="mcard-tag">● Hot · Special</div>
+      <div class="mcard-name">Matcha Ceremony</div>
+      <div class="mcard-desc">มัทฉะเกรดพิเศษจากญี่ปุ่น ชงด้วยนมออร์แกนิค รสชาติชาเขียวแท้ ไม่มีสารเติมแต่ง</div>
+      <div class="mcard-foot"><span class="mcard-price">฿135</span><span class="mcard-badge">New</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ATMOSPHERE -->
+<div class="atm" id="atmosphere">
+  <div class="atm-inner">
+    <div class="atm-gallery">
+      <img src="https://picsum.photos/seed/cafe-interior-moody/600/580" alt="Interior" class="atm-img tall">
+      <img src="https://picsum.photos/seed/cafe-window-natural/600/290" alt="Window" class="atm-img">
+      <img src="https://picsum.photos/seed/cozy-books-coffee/600/290" alt="Cozy corner" class="atm-img">
+    </div>
+    <div class="atm-text">
+      <div class="sec-ey rv">Our Space</div>
+      <h2 class="sec-title rv d1">บรรยากาศที่<br><i>สมบูรณ์แบบ</i></h2>
+      <blockquote class="atm-quote rv d2">"สถานที่ที่ทำให้คุณอยากมานั่งทั้งวัน"</blockquote>
+      <p class="rv d2">เราออกแบบทุกมุมด้วยความใส่ใจ ตั้งแต่แสงไฟที่อบอุ่นพอดี เก้าอี้ที่นั่งสบาย ไปจนถึงเพลงเบาๆ ที่ช่วยให้คุณโฟกัสหรือผ่อนคลาย</p>
+      <p class="rv d2">ไม่ว่าจะมาคนเดียว มากับเพื่อน หรือนัดประชุม Cafe Amazing ยินดีต้อนรับเสมอ</p>
+      <a href="#location" class="btn-gold rv d3" style="align-self:flex-start;margin-top:20px">เยี่ยมชมเรา</a>
+    </div>
+  </div>
+</div>
+
+<!-- WHY -->
+<section class="why sec">
+  <div style="text-align:center">
+    <div class="sec-ey center rv">Why Choose Us</div>
+    <h2 class="sec-title rv" style="text-align:center">ทำไมต้อง<i>Cafe Amazing</i></h2>
+  </div>
+  <div class="why-grid">
+    <div class="why-card rv">
+      <div class="why-num">01</div>
+      <div class="why-ico">☕</div>
+      <div class="why-title">กาแฟพรีเมียม</div>
+      <div class="why-desc">เมล็ดกาแฟ Specialty Grade คั่วสดในร้านทุกสัปดาห์เพื่อรักษาความสดและรสชาติที่ดีที่สุด</div>
+    </div>
+    <div class="why-card rv d1">
+      <div class="why-num">02</div>
+      <div class="why-ico">👨‍🍳</div>
+      <div class="why-title">บาริสต้ามืออาชีพ</div>
+      <div class="why-desc">ทีมบาริสต้าผ่านการฝึกอบรมระดับนานาชาติ พร้อมส่งมอบประสบการณ์กาแฟที่ดีที่สุดทุกวัน</div>
+    </div>
+    <div class="why-card rv d2">
+      <div class="why-num">03</div>
+      <div class="why-ico">🌙</div>
+      <div class="why-title">บรรยากาศพิเศษ</div>
+      <div class="why-desc">ออกแบบทุกรายละเอียดเพื่อให้คุณรู้สึกผ่อนคลายและสร้างสรรค์ ทุกครั้งที่มาเยือน</div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews sec">
+  <div style="text-align:center;margin-bottom:0">
+    <div class="sec-ey center rv">Customer Reviews</div>
+    <h2 class="sec-title rv" style="text-align:center">เสียงจาก<i>ลูกค้า</i></h2>
+  </div>
+  <div class="rev-grid">
+    <div class="rev-card rv">
+      <div class="stars">★★★★★</div>
+      <p class="rev-text">"กาแฟที่นี่อร่อยมากจริงๆ ทำให้ติดใจมาทุกวัน บรรยากาศก็ดีมาก เหมาะกับการทำงานหรือนั่งพักผ่อน"</p>
+      <div class="rev-author">
+        <img src="https://picsum.photos/seed/portrait-woman-thai/100/100" alt="Customer" class="rev-avatar">
+        <div><div class="rev-name">ปณิตา สุขใจ</div><div class="rev-role">Coffee Enthusiast</div></div>
+      </div>
+    </div>
+    <div class="rev-card rv d1">
+      <div class="stars">★★★★★</div>
+      <p class="rev-text">"Cold Brew ที่นี่ดีที่สุดที่เคยดื่มมา ไม่มีกรด หอมมาก มาทุกอาทิตย์เลย พนักงานบริการดีมากๆ"</p>
+      <div class="rev-author">
+        <img src="https://picsum.photos/seed/portrait-man-professional/100/100" alt="Customer" class="rev-avatar">
+        <div><div class="rev-name">ธนกร วัฒนา</div><div class="rev-role">Freelancer</div></div>
+      </div>
+    </div>
+    <div class="rev-card rv d2">
+      <div class="stars">★★★★★</div>
+      <p class="rev-text">"พาลูกค้ามาประชุมที่นี่บ่อยมาก บรรยากาศดี ไม่เสียงดัง WiFi เร็ว และกาแฟก็อร่อยมาก แนะนำเลย"</p>
+      <div class="rev-author">
+        <img src="https://picsum.photos/seed/portrait-business-lady/100/100" alt="Customer" class="rev-avatar">
+        <div><div class="rev-name">อารียา ชัยภูมิ</div><div class="rev-role">Business Owner</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section class="location sec" id="location">
+  <div class="sec-ey rv">Find Us</div>
+  <h2 class="sec-title rv">มาเยือน<i>เรา</i></h2>
+  <div class="loc-grid">
+    <div class="rv">
+      <img src="https://picsum.photos/seed/bangkok-street-modern/800/600" alt="Cafe exterior" class="loc-img">
+    </div>
+    <div class="rv d1">
+      <div class="info-blk">
+        <div class="info-lbl">Address</div>
+        <div class="info-val">123 ถนนสุขุมวิท แขวงคลองตัน<br>เขตคลองเตย กรุงเทพมหานคร 10110<br><br><em style="color:var(--gold);font-size:.83rem">BTS อโศก ทางออก 3</em></div>
+      </div>
+      <div class="info-blk">
+        <div class="info-lbl">Hours</div>
+        <div class="hours">
+          <span class="h-day">จันทร์–ศุกร์</span><span class="h-time">07:00 – 21:00</span>
+          <span class="h-day">เสาร์–อาทิตย์</span><span class="h-time">08:00 – 22:00</span>
+        </div>
+      </div>
+      <div class="info-blk">
+        <div class="info-lbl">Contact</div>
+        <div class="info-val">
+          <div style="margin-bottom:6px">📞 02-123-4567</div>
+          <div style="margin-bottom:6px">📱 086-123-4567</div>
+          <div>✉️ hello@cafeamazing.th</div>
+        </div>
+      </div>
+      <div class="info-blk">
+        <div class="info-lbl">Facilities</div>
+        <div class="pills">
+          <span class="pill">Free WiFi</span>
+          <span class="pill">Parking</span>
+          <span class="pill">Private Room</span>
+          <span class="pill">Pet Friendly</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="cta-bg"></div>
+  <div class="cta-ov"></div>
+  <div class="cta-in rv">
+    <div class="sec-ey center">Reserve Your Spot</div>
+    <h2 class="sec-title" style="text-align:center">พร้อมสัมผัส<br><i>ประสบการณ์</i>ใหม่?</h2>
+    <p>จองโต๊ะล่วงหน้าเพื่อประสบการณ์ที่ดีที่สุด หรือเดินเข้ามาเพื่อค้นพบบรรยากาศที่จะทำให้คุณติดใจ</p>
+    <div class="cta-btns">
+      <a href="tel:021234567" class="btn-gold">โทรจองโต๊ะ</a>
+      <a href="#menu" class="btn-ghost">ดูเมนูทั้งหมด</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-grid">
+    <div class="foot-brand">
+      <a href="#" class="logo">Cafe <b>Amazing</b></a>
+      <p>ที่แห่งนี้สร้างขึ้นเพื่อทุกคนที่รักกาแฟ ไม่ว่าจะต้องการพักผ่อน ทำงาน หรือพบปะเพื่อนฝูง เรายินดีต้อนรับเสมอ</p>
+      <div class="socials">
+        <a href="#" class="soc">f</a>
+        <a href="#" class="soc">ig</a>
+        <a href="#" class="soc">yt</a>
+        <a href="#" class="soc">tw</a>
+      </div>
+    </div>
+    <div class="foot-col">
+      <h4>เมนู</h4>
+      <ul>
+        <li><a href="#">Hot Coffee</a></li>
+        <li><a href="#">Cold Brew</a></li>
+        <li><a href="#">Specialty</a></li>
+        <li><a href="#">Food &amp; Bakery</a></li>
+        <li><a href="#">Seasonal</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h4>ข้อมูล</h4>
+      <ul>
+        <li><a href="#">เกี่ยวกับเรา</a></li>
+        <li><a href="#">ทีมงาน</a></li>
+        <li><a href="#">ร่วมงานกับเรา</a></li>
+        <li><a href="#">ข่าวสาร</a></li>
+        <li><a href="#">Gift Card</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h4>ติดต่อ</h4>
+      <ul>
+        <li><a href="#">02-123-4567</a></li>
+        <li><a href="#">hello@cafeamazing.th</a></li>
+        <li><a href="#">Line: @cafeamazing</a></li>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">Facebook</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-btm">
+    <p>© 2024 Cafe Amazing. All rights reserved.</p>
+    <span>Crafted with passion for coffee lovers</span>
+  </div>
+</footer>
+
+<script>
+// Nav scroll
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => nav.classList.toggle('stuck', scrollY > 50));
+
+// Mobile menu
+const burger = document.getElementById('burger');
+const links  = document.getElementById('navLinks');
+burger.addEventListener('click', () => {
+  burger.classList.toggle('x');
+  links.classList.toggle('open');
+});
+links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+  burger.classList.remove('x');
+  links.classList.remove('open');
+}));
+
+// Hero BG
+const heroBg = document.getElementById('heroBg');
+heroBg.style.backgroundImage = "url('https://picsum.photos/seed/dark-coffee-ambient-cafe/1920/1080')";
+setTimeout(() => heroBg.classList.add('loaded'), 80);
+
+// Reveal on scroll
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+// Counter animation
+function countUp(el, target) {
+  let n = 0, step = target / 55;
+  const t = setInterval(() => {
+    n = Math.min(n + step, target);
+    el.textContent = Math.floor(n) + '+';
+    if (n >= target) clearInterval(t);
+  }, 16);
+}
+const statsIO = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.querySelectorAll('[data-target]').forEach(el => countUp(el, +el.dataset.target));
+    statsIO.unobserve(e.target);
+  });
+}, { threshold: 0.4 });
+document.querySelectorAll('.stats').forEach(el => statsIO.observe(el));
+
+// Menu filter
+function filterMenu(cat, btn) {
+  document.querySelectorAll('.mtab').forEach(t => t.classList.remove('on'));
+  btn.classList.add('on');
+  document.querySelectorAll('.mcard').forEach(c => {
+    const show = cat === 'all' || c.dataset.cat === cat;
+    c.style.display = show ? '' : 'none';
+  });
+}
+</script>
+</body>
+</html>

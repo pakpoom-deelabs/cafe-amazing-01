@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cafe Amazing — ร้านกาแฟสมัยใหม่</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream:     #F5EDE0;
+      --espresso:  #1C0F0A;
+      --mocha:     #5C3D2E;
+      --terra:     #C4622D;
+      --latte:     #D9A97E;
+      --off-white: #FBF7F2;
+      --mid:       #8B6355;
+      --font-serif: 'Georgia', 'Times New Roman', serif;
+      --font-sans:  'Helvetica Neue', Arial, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--off-white);
+      color: var(--espresso);
+      font-family: var(--font-sans);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 48px;
+      transition: background 0.4s, padding 0.4s;
+    }
+    nav.scrolled {
+      background: rgba(28, 15, 10, 0.94);
+      backdrop-filter: blur(8px);
+      padding: 14px 48px;
+    }
+    .nav-logo {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-weight: normal;
+      color: #fff;
+      letter-spacing: 0.06em;
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--latte); }
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+    }
+    .nav-links a {
+      color: rgba(255,255,255,0.82);
+      text-decoration: none;
+      font-size: 0.82rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--latte); }
+    .nav-cta {
+      background: var(--terra);
+      color: #fff !important;
+      padding: 9px 22px;
+      border-radius: 2px;
+      font-size: 0.78rem !important;
+      letter-spacing: 0.14em !important;
+      transition: background 0.2s !important;
+    }
+    .nav-cta:hover { background: #a84f23 !important; color: #fff !important; }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      height: 100vh;
+      min-height: 600px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=1600&q=80');
+      background-size: cover;
+      background-position: center 40%;
+      transform: scale(1.04);
+      transition: transform 8s ease-out;
+    }
+    .hero-bg.loaded { transform: scale(1); }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        160deg,
+        rgba(28,15,10,0.72) 0%,
+        rgba(92,61,46,0.55) 50%,
+        rgba(196,98,45,0.25) 100%
+      );
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 0 24px;
+      max-width: 760px;
+    }
+    .hero-eyebrow {
+      display: inline-block;
+      color: var(--latte);
+      font-size: 0.72rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+      border-top: 1px solid var(--latte);
+      border-bottom: 1px solid var(--latte);
+      padding: 5px 18px;
+    }
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2.8rem, 7vw, 5.2rem);
+      font-weight: normal;
+      color: #fff;
+      line-height: 1.12;
+      letter-spacing: -0.01em;
+      margin-bottom: 24px;
+    }
+    .hero-title em {
+      font-style: italic;
+      color: var(--latte);
+    }
+    .hero-sub {
+      font-size: 1rem;
+      color: rgba(255,255,255,0.78);
+      line-height: 1.7;
+      margin-bottom: 44px;
+      max-width: 480px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      background: var(--terra);
+      color: #fff;
+      padding: 14px 34px;
+      font-size: 0.8rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-radius: 2px;
+      transition: background 0.2s, transform 0.15s;
+      display: inline-block;
+    }
+    .btn-primary:hover { background: #a84f23; transform: translateY(-1px); }
+    .btn-outline {
+      border: 1px solid rgba(255,255,255,0.55);
+      color: #fff;
+      padding: 14px 34px;
+      font-size: 0.8rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-radius: 2px;
+      transition: border-color 0.2s, background 0.2s;
+      display: inline-block;
+    }
+    .btn-outline:hover { border-color: var(--latte); background: rgba(217,169,126,0.12); }
+    .hero-scroll {
+      position: absolute;
+      bottom: 32px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: rgba(255,255,255,0.5);
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      cursor: pointer;
+      animation: scrollBounce 2s ease-in-out infinite;
+    }
+    .hero-scroll::after {
+      content: '';
+      display: block;
+      width: 1px;
+      height: 42px;
+      background: linear-gradient(to bottom, rgba(255,255,255,0.5), transparent);
+    }
+    @keyframes scrollBounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(6px); }
+    }
+
+    /* ── SECTION COMMON ── */
+    section { padding: 100px 48px; }
+    .section-label {
+      font-size: 0.68rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--terra);
+      margin-bottom: 14px;
+      display: block;
+    }
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: normal;
+      line-height: 1.2;
+      color: var(--espresso);
+    }
+    .section-title em { font-style: italic; color: var(--mocha); }
+
+    /* ── STATS BAR ── */
+    .stats-bar {
+      background: var(--espresso);
+      padding: 0 48px;
+      display: flex;
+      justify-content: center;
+      gap: 0;
+    }
+    .stat-item {
+      flex: 1;
+      max-width: 220px;
+      text-align: center;
+      padding: 36px 24px;
+      border-right: 1px solid rgba(255,255,255,0.08);
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-num {
+      font-family: var(--font-serif);
+      font-size: 2.4rem;
+      color: var(--latte);
+      font-style: italic;
+    }
+    .stat-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.45);
+      margin-top: 6px;
+    }
+
+    /* ── STORY ── */
+    .story {
+      background: var(--off-white);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      padding: 0;
+    }
+    .story-images {
+      position: relative;
+      min-height: 580px;
+      overflow: hidden;
+    }
+    .story-img-main {
+      position: absolute;
+      inset: 0;
+      object-fit: cover;
+      width: 100%;
+      height: 100%;
+    }
+    .story-img-inset {
+      position: absolute;
+      bottom: 40px;
+      right: -28px;
+      width: 52%;
+      aspect-ratio: 4/3;
+      object-fit: cover;
+      border: 6px solid var(--off-white);
+      box-shadow: 0 20px 60px rgba(28,15,10,0.22);
+    }
+    .story-text {
+      padding: 90px 72px 90px 80px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .story-text p {
+      font-size: 1.02rem;
+      line-height: 1.85;
+      color: var(--mocha);
+      margin-top: 22px;
+    }
+    .story-text p + p { margin-top: 16px; }
+    .story-signature {
+      margin-top: 36px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .story-signature img {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+    .story-signature-name {
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      font-style: italic;
+      color: var(--espresso);
+    }
+    .story-signature-role {
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--mid);
+      margin-top: 2px;
+    }
+
+    /* ── MENU FEATURES ── */
+    .menu-section {
+      background: var(--cream);
+      text-align: center;
+    }
+    .menu-header { margin-bottom: 60px; }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .menu-card {
+      background: #fff;
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+    }
+    .menu-card:hover .menu-card-img { transform: scale(1.06); }
+    .menu-card:hover .menu-card-overlay { opacity: 1; }
+    .menu-card-img-wrap {
+      position: relative;
+      aspect-ratio: 3/2.4;
+      overflow: hidden;
+    }
+    .menu-card-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    .menu-card-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(28,15,10,0.55);
+      opacity: 0;
+      transition: opacity 0.35s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .menu-card-overlay span {
+      color: #fff;
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      border: 1px solid rgba(255,255,255,0.6);
+      padding: 10px 22px;
+    }
+    .menu-card-body {
+      padding: 22px 24px 26px;
+      text-align: left;
+    }
+    .menu-card-cat {
+      font-size: 0.65rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--terra);
+      margin-bottom: 6px;
+    }
+    .menu-card-name {
+      font-family: var(--font-serif);
+      font-size: 1.12rem;
+      color: var(--espresso);
+      font-style: italic;
+    }
+    .menu-card-desc {
+      font-size: 0.82rem;
+      color: var(--mid);
+      line-height: 1.6;
+      margin-top: 8px;
+    }
+    .menu-card-price {
+      margin-top: 14px;
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      color: var(--mocha);
+    }
+    .menu-card.wide { grid-column: span 2; }
+    .menu-card.wide .menu-card-img-wrap { aspect-ratio: 16/7; }
+
+    /* ── ATMOSPHERE ── */
+    .atmosphere {
+      padding: 0;
+      position: relative;
+      height: 70vh;
+      min-height: 480px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+    .atmo-bg {
+      position: absolute;
+      inset: 0;
+      object-fit: cover;
+      width: 100%;
+      height: 100%;
+    }
+    .atmo-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right, rgba(28,15,10,0.88) 38%, rgba(28,15,10,0.2) 100%);
+    }
+    .atmo-content {
+      position: relative;
+      z-index: 2;
+      padding: 60px 80px;
+      max-width: 540px;
+    }
+    .atmo-content .section-label { color: var(--latte); }
+    .atmo-content .section-title { color: #fff; }
+    .atmo-content p {
+      font-size: 1rem;
+      color: rgba(255,255,255,0.72);
+      line-height: 1.8;
+      margin-top: 22px;
+      max-width: 400px;
+    }
+    .atmo-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 32px;
+    }
+    .pill {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.22);
+      color: rgba(255,255,255,0.8);
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      padding: 7px 16px;
+      border-radius: 100px;
+    }
+
+    /* ── GALLERY ── */
+    .gallery {
+      background: var(--off-white);
+      padding: 80px 0;
+    }
+    .gallery-header {
+      text-align: center;
+      padding: 0 48px;
+      margin-bottom: 44px;
+    }
+    .gallery-strip {
+      display: flex;
+      gap: 3px;
+      overflow-x: auto;
+      padding: 0 48px;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .gallery-strip::-webkit-scrollbar { display: none; }
+    .gallery-item {
+      flex: 0 0 280px;
+      height: 340px;
+      object-fit: cover;
+      border-radius: 2px;
+      transition: flex 0.4s ease, filter 0.3s;
+      filter: saturate(0.85);
+      cursor: pointer;
+    }
+    .gallery-item:hover {
+      flex: 0 0 380px;
+      filter: saturate(1.1);
+    }
+
+    /* ── TESTIMONIALS ── */
+    .testimonials {
+      background: var(--espresso);
+      text-align: center;
+    }
+    .testimonials .section-title { color: #fff; }
+    .testimonials .section-label { color: var(--latte); }
+    .testi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      max-width: 1000px;
+      margin: 52px auto 0;
+    }
+    .testi-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 4px;
+      padding: 32px 28px;
+      text-align: left;
+      transition: background 0.2s;
+    }
+    .testi-card:hover { background: rgba(255,255,255,0.08); }
+    .testi-stars {
+      display: flex;
+      gap: 3px;
+      margin-bottom: 18px;
+    }
+    .testi-stars span {
+      color: var(--latte);
+      font-size: 0.9rem;
+    }
+    .testi-quote {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 0.98rem;
+      color: rgba(255,255,255,0.82);
+      line-height: 1.75;
+    }
+    .testi-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 22px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding-top: 18px;
+    }
+    .testi-author img {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+    .testi-author-name {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.65);
+    }
+    .testi-author-name strong {
+      display: block;
+      color: rgba(255,255,255,0.9);
+      font-size: 0.85rem;
+      margin-bottom: 2px;
+    }
+
+    /* ── INFO STRIP ── */
+    .info-strip {
+      background: var(--cream);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+      padding: 0;
+    }
+    .info-block {
+      padding: 64px 52px;
+      border-right: 1px solid rgba(92,61,46,0.12);
+    }
+    .info-block:last-child { border-right: none; }
+    .info-icon {
+      width: 44px;
+      height: 44px;
+      background: var(--terra);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+    .info-icon svg { width: 20px; height: 20px; fill: #fff; }
+    .info-block h3 {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-style: italic;
+      color: var(--espresso);
+      margin-bottom: 12px;
+    }
+    .info-block p, .info-block address {
+      font-size: 0.9rem;
+      color: var(--mocha);
+      line-height: 1.9;
+      font-style: normal;
+    }
+
+    /* ── CTA BAND ── */
+    .cta-band {
+      background: var(--terra);
+      padding: 60px 48px;
+      text-align: center;
+    }
+    .cta-band h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      color: #fff;
+      font-style: italic;
+      margin-bottom: 10px;
+    }
+    .cta-band p {
+      color: rgba(255,255,255,0.78);
+      margin-bottom: 32px;
+      font-size: 0.98rem;
+    }
+    .btn-white {
+      background: #fff;
+      color: var(--terra);
+      padding: 14px 36px;
+      font-size: 0.8rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-radius: 2px;
+      display: inline-block;
+      font-weight: 600;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .btn-white:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.18); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--espresso);
+      padding: 60px 48px 30px;
+    }
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.8fr 1fr 1fr 1.2fr;
+      gap: 48px;
+      padding-bottom: 48px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .footer-brand-name {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      color: #fff;
+      font-style: italic;
+      margin-bottom: 12px;
+    }
+    .footer-brand-name span { color: var(--latte); }
+    .footer-tagline {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.45);
+      line-height: 1.75;
+      max-width: 240px;
+    }
+    .footer-social {
+      display: flex;
+      gap: 12px;
+      margin-top: 24px;
+    }
+    .social-link {
+      width: 36px;
+      height: 36px;
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.2s, background 0.2s;
+      text-decoration: none;
+    }
+    .social-link:hover { border-color: var(--latte); background: rgba(217,169,126,0.12); }
+    .social-link svg { width: 14px; height: 14px; fill: rgba(255,255,255,0.65); }
+    .footer-col h4 {
+      font-size: 0.68rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--latte);
+      margin-bottom: 18px;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col li { margin-bottom: 10px; }
+    .footer-col a {
+      color: rgba(255,255,255,0.5);
+      text-decoration: none;
+      font-size: 0.86rem;
+      transition: color 0.2s;
+    }
+    .footer-col a:hover { color: rgba(255,255,255,0.9); }
+    .footer-col p {
+      color: rgba(255,255,255,0.5);
+      font-size: 0.86rem;
+      line-height: 1.8;
+    }
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 28px;
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.3);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 960px) {
+      nav { padding: 18px 28px; }
+      nav.scrolled { padding: 14px 28px; }
+      .nav-links { display: none; }
+      section { padding: 72px 28px; }
+      .story { grid-template-columns: 1fr; }
+      .story-images { min-height: 380px; }
+      .story-img-inset { display: none; }
+      .story-text { padding: 56px 36px; }
+      .menu-grid { grid-template-columns: 1fr 1fr; }
+      .menu-card.wide { grid-column: span 2; }
+      .atmo-content { padding: 40px 36px; }
+      .testi-grid { grid-template-columns: 1fr; gap: 16px; max-width: 480px; }
+      .info-strip { grid-template-columns: 1fr; }
+      .info-block { border-right: none; border-bottom: 1px solid rgba(92,61,46,0.12); padding: 44px 36px; }
+      .footer-top { grid-template-columns: 1fr 1fr; gap: 36px; }
+    }
+
+    @media (max-width: 600px) {
+      .menu-grid { grid-template-columns: 1fr; }
+      .menu-card.wide { grid-column: span 1; }
+      .stats-bar { flex-wrap: wrap; gap: 0; }
+      .stat-item { flex: 0 0 50%; border-bottom: 1px solid rgba(255,255,255,0.08); }
+      .footer-top { grid-template-columns: 1fr; }
+      .hero-title { font-size: 2.2rem; }
+      .gallery-item { flex: 0 0 220px; height: 260px; }
+    }
+
+    /* ── FADE-IN ANIMATION ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAVIGATION ── -->
+<nav id="mainNav">
+  <a class="nav-logo" href="#">Cafe <span>Amazing</span></a>
+  <ul class="nav-links">
+    <li><a href="#story">เรื่องราว</a></li>
+    <li><a href="#menu">เมนู</a></li>
+    <li><a href="#atmosphere">บรรยากาศ</a></li>
+    <li><a href="#contact">ติดต่อ</a></li>
+    <li><a href="#contact" class="nav-cta">จองโต๊ะ</a></li>
+  </ul>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero" style="padding:0">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <span class="hero-eyebrow">ยินดีต้อนรับสู่</span>
+    <h1 class="hero-title">พื้นที่สำหรับ<br><em>คนรักกาแฟ</em></h1>
+    <p class="hero-sub">บรรยากาศอบอุ่น สไตล์ทันสมัย ดื่มด่ำกับกาแฟคั่วสดและบทสนทนาที่แสนดี</p>
+    <div class="hero-actions">
+      <a href="#menu" class="btn-primary">ดูเมนูของเรา</a>
+      <a href="#contact" class="btn-outline">จองโต๊ะ</a>
+    </div>
+  </div>
+  <div class="hero-scroll" onclick="document.getElementById('stats').scrollIntoView({behavior:'smooth'})">
+    Scroll
+  </div>
+</section>
+
+<!-- ── STATS ── -->
+<div class="stats-bar" id="stats">
+  <div class="stat-item reveal">
+    <div class="stat-num">08</div>
+    <div class="stat-label">ปีแห่งประสบการณ์</div>
+  </div>
+  <div class="stat-item reveal">
+    <div class="stat-num">40+</div>
+    <div class="stat-label">เมนูกาแฟ</div>
+  </div>
+  <div class="stat-item reveal">
+    <div class="stat-num">500+</div>
+    <div class="stat-label">ลูกค้าต่อวัน</div>
+  </div>
+  <div class="stat-item reveal">
+    <div class="stat-num">4.9</div>
+    <div class="stat-label">คะแนนรีวิว</div>
+  </div>
+</div>
+
+<!-- ── STORY ── -->
+<section class="story" id="story">
+  <div class="story-images">
+    <img class="story-img-main" src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=900&q=80" alt="ภายในร้าน" />
+    <img class="story-img-inset" src="https://picsum.photos/seed/barista-craft/420/320" alt="บาริสต้า" />
+  </div>
+  <div class="story-text reveal">
+    <span class="section-label">เรื่องราวของเรา</span>
+    <h2 class="section-title">เริ่มต้นจาก<br><em>ความรักในกาแฟ</em></h2>
+    <p>Cafe Amazing เกิดขึ้นจากความฝันเล็กๆ ของคนรักกาแฟ ที่อยากสร้างพื้นที่ที่ทุกคนรู้สึกสบาย ไม่ว่าจะมาคนเดียวเพื่อทำงาน มากับเพื่อนเพื่อพูดคุย หรือมาเพื่อแค่ชิลล์ในวันหยุด</p>
+    <p>เราคัดสรรเมล็ดกาแฟคุณภาพสูงจากสวนที่ดีที่สุดในประเทศ เพื่อให้ทุกแก้วเต็มไปด้วยรสชาติและกลิ่นหอมที่ไม่เหมือนใคร</p>
+    <div class="story-signature">
+      <img src="https://picsum.photos/seed/owner-portrait/200/200" alt="เจ้าของร้าน" />
+      <div>
+        <div class="story-signature-name">ปิยะดา เมธาวีกุล</div>
+        <div class="story-signature-role">ผู้ก่อตั้ง & Head Barista</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── MENU ── -->
+<section class="menu-section" id="menu">
+  <div class="menu-header reveal">
+    <span class="section-label">เมนูแนะนำ</span>
+    <h2 class="section-title">สิ่งที่ดีที่สุด<em> สำหรับคุณ</em></h2>
+  </div>
+  <div class="menu-grid reveal">
+    <div class="menu-card wide">
+      <div class="menu-card-img-wrap">
+        <img class="menu-card-img" src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=900&q=80" alt="Signature Latte" />
+        <div class="menu-card-overlay"><span>สั่งเลย</span></div>
+      </div>
+      <div class="menu-card-body">
+        <div class="menu-card-cat">Signature</div>
+        <div class="menu-card-name">Amazing Latte</div>
+        <div class="menu-card-desc">เอสเปรสโซ่เข้มข้น ผสมนมสด ตกแต่งด้วยลาเต้อาร์ตสุดสวย</div>
+        <div class="menu-card-price">฿95</div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-card-img-wrap">
+        <img class="menu-card-img" src="https://picsum.photos/seed/cold-brew-coffee/600/480" alt="Cold Brew" />
+        <div class="menu-card-overlay"><span>สั่งเลย</span></div>
+      </div>
+      <div class="menu-card-body">
+        <div class="menu-card-cat">Cold Brew</div>
+        <div class="menu-card-name">Honey Cold Brew</div>
+        <div class="menu-card-desc">โคลด์บรูว์แช่ 24 ชม. หวานอ่อนๆ ด้วยน้ำผึ้งออร์แกนิก</div>
+        <div class="menu-card-price">฿110</div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-card-img-wrap">
+        <img class="menu-card-img" src="https://picsum.photos/seed/matcha-cafe/600/480" alt="Matcha" />
+        <div class="menu-card-overlay"><span>สั่งเลย</span></div>
+      </div>
+      <div class="menu-card-body">
+        <div class="menu-card-cat">Non-Coffee</div>
+        <div class="menu-card-name">Matcha Mist</div>
+        <div class="menu-card-desc">มัทฉะแท้จากญี่ปุ่น ผสมนมโอ๊ต กลมกล่อมไม่หวานจัด</div>
+        <div class="menu-card-price">฿105</div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-card-img-wrap">
+        <img class="menu-card-img" src="https://picsum.photos/seed/pastry-croissant/600/480" alt="Pastry" />
+        <div class="menu-card-overlay"><span>สั่งเลย</span></div>
+      </div>
+      <div class="menu-card-body">
+        <div class="menu-card-cat">Bakery</div>
+        <div class="menu-card-name">Butter Croissant</div>
+        <div class="menu-card-desc">ครัวซองต์เนยสด อบใหม่ทุกเช้า กรอบนอกนุ่มใน</div>
+        <div class="menu-card-price">฿85</div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-card-img-wrap">
+        <img class="menu-card-img" src="https://picsum.photos/seed/espresso-shot/600/480" alt="Espresso" />
+        <div class="menu-card-overlay"><span>สั่งเลย</span></div>
+      </div>
+      <div class="menu-card-body">
+        <div class="menu-card-cat">Espresso</div>
+        <div class="menu-card-name">Double Ristretto</div>
+        <div class="menu-card-desc">ช็อตคู่เข้มข้น ให้ความหวานของ crema ที่สมบูรณ์แบบ</div>
+        <div class="menu-card-price">฿70</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── ATMOSPHERE ── -->
+<div class="atmosphere" id="atmosphere">
+  <img class="atmo-bg" src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=1600&q=80" alt="บรรยากาศ" />
+  <div class="atmo-overlay"></div>
+  <div class="atmo-content reveal">
+    <span class="section-label">บรรยากาศ</span>
+    <h2 class="section-title">พื้นที่ที่<br><em>ออกแบบมาเพื่อคุณ</em></h2>
+    <p>ทุกมุมของ Cafe Amazing ถูกออกแบบอย่างพิถีพิถัน เพื่อให้คุณรู้สึกผ่อนคลาย ไม่ว่าจะนั่งทำงาน นั่งอ่านหนังสือ หรือแค่นั่งชิลล์</p>
+    <div class="atmo-pills">
+      <span class="pill">Free Wi-Fi</span>
+      <span class="pill">เปิดทุกวัน 7:00–22:00</span>
+      <span class="pill">Pet Friendly</span>
+      <span class="pill">Outdoor Seating</span>
+    </div>
+  </div>
+</div>
+
+<!-- ── GALLERY ── -->
+<div class="gallery" id="gallery">
+  <div class="gallery-header reveal">
+    <span class="section-label">แกลเลอรี</span>
+    <h2 class="section-title">ชีวิตที่ Cafe <em>Amazing</em></h2>
+  </div>
+  <div class="gallery-strip">
+    <img class="gallery-item" src="https://picsum.photos/seed/cafe-morning/560/680" alt="" />
+    <img class="gallery-item" src="https://picsum.photos/seed/latte-art/560/680" alt="" />
+    <img class="gallery-item" src="https://picsum.photos/seed/cozy-seat/560/680" alt="" />
+    <img class="gallery-item" src="https://picsum.photos/seed/coffee-beans/560/680" alt="" />
+    <img class="gallery-item" src="https://picsum.photos/seed/cafe-friends/560/680" alt="" />
+    <img class="gallery-item" src="https://picsum.photos/seed/pour-over/560/680" alt="" />
+    <img class="gallery-item" src="https://picsum.photos/seed/dessert-coffee/560/680" alt="" />
+  </div>
+</div>
+
+<!-- ── TESTIMONIALS ── -->
+<section class="testimonials">
+  <span class="section-label reveal">รีวิวจากลูกค้า</span>
+  <h2 class="section-title reveal">ความประทับใจ<em> ที่พวกเขาเล่า</em></h2>
+  <div class="testi-grid">
+    <div class="testi-card reveal">
+      <div class="testi-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+      <p class="testi-quote">"กาแฟอร่อยมาก บรรยากาศดี นั่งทำงานได้ทั้งวันเลย โต๊ะกว้าง ปลั๊กไฟมีทุกที่ Wi-Fi แรงมาก"</p>
+      <div class="testi-author">
+        <img src="https://picsum.photos/seed/reviewer-1/80/80" alt="" />
+        <div class="testi-author-name">
+          <strong>ภูวนาถ ศรีวิไล</strong>
+          Freelance Designer
+        </div>
+      </div>
+    </div>
+    <div class="testi-card reveal">
+      <div class="testi-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+      <p class="testi-quote">"ชอบมากเลย Cold Brew ที่นี่ดีที่สุดที่เคยดื่มมา น้ำผึ้งหอมมาก ไม่หวานเกิน กลับมาแน่ๆ"</p>
+      <div class="testi-author">
+        <img src="https://picsum.photos/seed/reviewer-2/80/80" alt="" />
+        <div class="testi-author-name">
+          <strong>นิภาพร คงทวีทรัพย์</strong>
+          Marketing Manager
+        </div>
+      </div>
+    </div>
+    <div class="testi-card reveal">
+      <div class="testi-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+      <p class="testi-quote">"พาน้องหมามาด้วยได้ บรรยากาศ outdoor สวยมาก เจ้าหน้าที่น่ารัก ยิ้มแย้มทุกคน ประทับใจมาก"</p>
+      <div class="testi-author">
+        <img src="https://picsum.photos/seed/reviewer-3/80/80" alt="" />
+        <div class="testi-author-name">
+          <strong>สุรชัย พวงมาลา</strong>
+          Dog Parent & Blogger
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── INFO STRIP ── -->
+<div class="info-strip" id="contact">
+  <div class="info-block reveal">
+    <div class="info-icon">
+      <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+    </div>
+    <h3>ที่ตั้ง</h3>
+    <address>
+      123 ถ. สุขุมวิท 49<br />
+      แขวงคลองตันเหนือ<br />
+      เขตวัฒนา กรุงเทพฯ 10110
+    </address>
+  </div>
+  <div class="info-block reveal">
+    <div class="info-icon">
+      <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/></svg>
+    </div>
+    <h3>เวลาเปิด-ปิด</h3>
+    <p>
+      จันทร์ – ศุกร์: 07:00 – 21:00<br />
+      เสาร์ – อาทิตย์: 07:00 – 22:00<br />
+      วันหยุดนักขัตฤกษ์: 08:00 – 21:00
+    </p>
+  </div>
+  <div class="info-block reveal">
+    <div class="info-icon">
+      <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+    </div>
+    <h3>ติดต่อเรา</h3>
+    <p>
+      โทร: 02-123-4567<br />
+      LINE: @cafe.amazing<br />
+      Email: hello@cafe-amazing.co.th
+    </p>
+  </div>
+</div>
+
+<!-- ── CTA BAND ── -->
+<div class="cta-band reveal">
+  <h2>พร้อมสัมผัสประสบการณ์<br>กาแฟที่แตกต่างแล้วหรือยัง?</h2>
+  <p>จองโต๊ะล่วงหน้า รับส่วนลดพิเศษ 10% สำหรับลูกค้าใหม่</p>
+  <a href="#" class="btn-white">จองโต๊ะเลย</a>
+</div>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-brand-name">Cafe <span>Amazing</span></div>
+      <p class="footer-tagline">พื้นที่สำหรับคนรักกาแฟ บรรยากาศดี สไตล์ทันสมัย ใจกลางเมือง</p>
+      <div class="footer-social">
+        <a href="#" class="social-link" aria-label="Facebook">
+          <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+        </a>
+        <a href="#" class="social-link" aria-label="Instagram">
+          <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
+        </a>
+        <a href="#" class="social-link" aria-label="Line">
+          <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 5.92 2 10.75c0 3.32 2.09 6.23 5.22 7.88L6 20l3.48-1.82C10.3 18.37 11.14 18.5 12 18.5c5.52 0 10-3.92 10-8.75S17.52 2 12 2z"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>เมนู</h4>
+      <ul>
+        <li><a href="#">Espresso Bar</a></li>
+        <li><a href="#">Cold Brew</a></li>
+        <li><a href="#">Non-Coffee</a></li>
+        <li><a href="#">Bakery</a></li>
+        <li><a href="#">Seasonal Special</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>เกี่ยวกับ</h4>
+      <ul>
+        <li><a href="#">เรื่องราวของเรา</a></li>
+        <li><a href="#">บรรยากาศ</a></li>
+        <li><a href="#">แกลเลอรี</a></li>
+        <li><a href="#">ร่วมงานกับเรา</a></li>
+        <li><a href="#">ข่าวสาร</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>ข้อมูล</h4>
+      <p>123 ถ. สุขุมวิท 49<br />วัฒนา กรุงเทพฯ<br /><br />จ-ศ: 07:00–21:00<br />ส-อ: 07:00–22:00</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Cafe Amazing. All rights reserved.</span>
+    <span>Made with ☕ in Bangkok</span>
+  </div>
+</footer>
+
+<script>
+  // Nav scroll
+  const nav = document.getElementById('mainNav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Hero parallax
+  const heroBg = document.getElementById('heroBg');
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    if (y < window.innerHeight) {
+      heroBg.style.transform = `scale(1) translateY(${y * 0.28}px)`;
+    }
+  });
+  // Trigger hero scale-in
+  setTimeout(() => heroBg.classList.add('loaded'), 100);
+
+  // Intersection Observer for reveal animations
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  revealEls.forEach(el => observer.observe(el));
+
+  // Stagger children in stats bar
+  document.querySelectorAll('.stat-item.reveal').forEach((el, i) => {
+    el.style.transitionDelay = `${i * 0.08}s`;
+  });
+  document.querySelectorAll('.menu-card.reveal').forEach((el, i) => {
+    el.style.transitionDelay = `${i * 0.07}s`;
+  });
+  document.querySelectorAll('.testi-card.reveal').forEach((el, i) => {
+    el.style.transitionDelay = `${i * 0.1}s`;
+  });
+  document.querySelectorAll('.info-block.reveal').forEach((el, i) => {
+    el.style.transitionDelay = `${i * 0.1}s`;
+  });
+</script>
+</body>
+</html>
